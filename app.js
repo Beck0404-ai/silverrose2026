@@ -685,7 +685,7 @@ PB.dot(E.x[i], E.y[i], c[0] * v, c[1] * v, c[2] * v);
 };
 const stages = [];
 let raf = 0, lastNow = 0, gN = 0, gS = 0;
-const clearBand = (s) => { s.ctx.globalCompositeOperation = 'source-over'; s.ctx.globalAlpha = 1; s.ctx.clearRect(0, s.y0 - 1, s.w, s.y1 - s.y0 + 2); };
+const clearBand = (s) => { s.ctx.globalCompositeOperation = 'source-over'; s.ctx.globalAlpha = 1; s.ctx.clearRect(0, 0, s.w, s.h); };
 const loop = (now) => {
 raf = 0;
 const raw = Math.max(0, (now - lastNow) / 1000), dt = Math.min(.05, raw);
@@ -766,6 +766,10 @@ for (const s of stages) { s.w = 0; s.fit(); }
 MG.refit();
 });
 addEventListener('resize', fitName, { passive: true });
+const refitAll = () => { for (const s of stages) { s.w = 0; s.fit(); } };
+addEventListener('load', refitAll);
+addEventListener('orientationchange', () => setTimeout(refitAll, 300));
+if (window.visualViewport) { let vvH = visualViewport.height; visualViewport.addEventListener('resize', () => { if (Math.abs(visualViewport.height - vvH) > 120) { vvH = visualViewport.height; refitAll(); } }); }
 const MG = (() => {
 const c = $('#fx-magic');
 if (!c || reduce) return { on: false, frame() {}, refit() {}, word() {}, words: [] };

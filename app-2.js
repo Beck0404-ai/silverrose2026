@@ -334,6 +334,7 @@ startBed();
 window.scrollTo(0, 0);
 gateEl.classList.add('is-opening');
 root.classList.remove('is-gated');
+setTimeout(() => { if (typeof refitAll === "function") refitAll(); }, 1600);
 gate.opened = gateStage.t;
 if (!reduce && gate.dia) {
 const gc = gateCv.getBoundingClientRect();
